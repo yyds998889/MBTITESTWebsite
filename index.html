@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40题MBTI性格测试 | 发现真实的你</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-blue: #4A6FA5;     /* 内向/外向维度 */
+            --color-green: #6BA368;    /* 直觉/实感维度 */
+            --color-yellow: #E9C46A;   /* 思考/情感维度 */
+            --color-red: #E76F51;      /* 判断/知觉维度 */
+            --color-purple: #9D4EDD;   /* 额外颜色 - 用于标题 */
+            --color-teal: #2A9D8F;     /* 额外颜色 - 用于按钮 */
+            --color-pink: #E63946;     /* 额外颜色 - 用于强调 */
+            --color-light: #F8F9FA;
+            --color-dark: #343A40;
+            --color-gray: #6C757D;
+            --color-white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --gradient-blue: linear-gradient(135deg, #4A6FA5, #6A8FC8);
+            --gradient-green: linear-gradient(135deg, #6BA368, #8BC184);
+            --gradient-yellow: linear-gradient(135deg, #E9C46A, #F4D35E);
+            --gradient-red: linear-gradient(135deg, #E76F51, #F4A261);
+            --gradient-purple: linear-gradient(135deg, #9D4EDD, #7B2CBF); /* 修复：添加紫色渐变 */
+            --gradient-teal: linear-gradient(135deg, #2A9D8F, #1A7A6F);   /* 修复：添加青色渐变 */
+            --gradient-rainbow: linear-gradient(90deg, #4A6FA5, #6BA368, #E9C46A, #E76F51, #9D4EDD);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: #f5f7fa;
+            background-image: radial-gradient(#4a6fa520 1px, transparent 1px);
+            background-size: 20px 20px;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 头部样式 */
+        header {
+            background: var(--gradient-rainbow);
+            color: var(--color-white);
+            padding: 2.5rem 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to right, #ffffff, #f0f0f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* 导航样式 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            background-color: var(--color-white);
+            border-radius: 15px 15px 0 0;
+            overflow: hidden;
+            max-width: 900px;
+            margin: -1.5rem auto 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 10;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 1.3rem 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-rainbow);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .tab.active {
+            border-bottom-color: var(--color-purple);
+            background-color: rgba(157, 78, 221, 0.05);
+            color: var(--color-purple);
+        }
+
+        .tab.active::before {
+            opacity: 0.05;
+        }
+
+        .tab:hover:not(.active) {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .tab-icon {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* 主要内容区 */
+        main {
+            padding: 3rem 0;
+            min-height: 600px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 首页样式 */
+        .intro-section {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .intro-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-purple);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .intro-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-rainbow);
+            border-radius: 2px;
+        }
+
+        .intro-text {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--color-gray);
+            line-height: 1.7;
+        }
+
+        .mbti-colors {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .color-item {
+            flex: 1;
+            min-width: 220px;
+            margin: 0.8rem;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .color-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .color-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-item:hover::before {
+            opacity: 1;
+        }
+
+        .color-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .color-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .color-blue {
+            background: var(--gradient-blue);
+        }
+
+        .color-green {
+            background: var(--gradient-green);
+        }
+
+        .color-yellow {
+            background: var(--gradient-yellow);
+            color: var(--color-dark);
+        }
+
+        .color-red {
+            background: var(--gradient-red);
+        }
+
+        .start-test-btn {
+            display: block;
+            width: 280px;
+            margin: 2rem auto;
+            padding: 1.3rem 2.5rem;
+            background: var(--gradient-rainbow);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(157, 78, 221, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .start-test-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .start-test-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(157, 78, 221, 0.4);
+        }
+
+        .start-test-btn:hover::before {
+            left: 100%;
+        }
+
+        .view-personalities-btn {
+            display: block;
+            width: 320px;
+            margin: 1rem auto;
+            padding: 1rem 2.5rem;
+            background: var(--gradient-teal);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 6px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .view-personalities-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(42, 157, 143, 0.4);
+        }
+
+        /* 测试页面样式 */
+        .test-container {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-container {
+            margin-bottom: 2.5rem;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-rainbow);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+
+        .question-number {
+            color: var(--color-purple);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: var(--color-dark);
+            line-height: 1.6;
+            padding: 1rem;
+            background: rgba(157, 78, 221, 0.03);
+            border-radius: 10px;
+            border-left: 4px solid var(--color-purple);
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option {
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            background-color: white;
+        }
+
+        .option:hover {
+            border-color: var(--color-purple);
+            background-color: rgba(157, 78, 221, 0.03);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--color-purple);
+            background-color: rgba(157, 78, 221, 0.08);
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.1);
+        }
+
+        .option-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #ced4da;
+            margin-right: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .option.selected .option-circle {
+            border-color: var(--color-purple);
+            background-color: var(--color-purple);
+            color: white;
+        }
+
+        .option.selected .option-circle::after {
+            content: "✓";
+            font-size: 1rem;
+        }
+
+        .option-text {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .nav-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .prev-btn {
+            background: linear-gradient(135deg, #6c757d, #495057);
+            color: white;
+        }
+
+        .prev-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #495057, #343a40);
+            transform: translateY(-3px);
+        }
+
+        .next-btn {
+            background: var(--gradient-purple); /* 修复：使用已定义的紫色渐变 */
+            color: white;
+        }
+
+        .next-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #7c3aed, #6d28d9);
+            transform: translateY(-3px);
+        }
+
+        .nav-btn i {
+            margin: 0 0.5rem;
+        }
+
+        /* 结果页面样式 */
+        .result-container {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .result-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .result-type {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-rainbow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-title {
+            font-size: 2.2rem;
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+        }
+
+        .result-description {
+            color: var(--color-gray);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .dimensions-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .dimension {
+            flex: 1;
+            min-width: 220px;
+            margin: 1rem;
+            padding: 2rem 1.5rem;
+            border-radius: 15px;
+            color: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dimension:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .dimension-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .dimension-result {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .dimension-bar {
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .dimension-fill {
+            height: 100%;
+            border-radius: 6px;
+        }
+
+        .dimension-blue .dimension-fill {
+            background-color: white;
+            width: 60%;
+        }
+
+        .dimension-green .dimension-fill {
+            background-color: white;
+            width: 70%;
+        }
+
+        .dimension-yellow .dimension-fill {
+            background-color: var(--color-dark);
+            width: 40%;
+        }
+
+        .dimension-red .dimension-fill {
+            background-color: white;
+            width: 55%;
+        }
+
+        .dimension-description {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .dimension-blue {
+            background: var(--gradient-blue);
+        }
+
+        .dimension-green {
+            background: var(--gradient-green);
+        }
+
+        .dimension-yellow {
+            background: var(--gradient-yellow);
+            color: var(--color-dark);
+        }
+
+        .dimension-red {
+            background: var(--gradient-red);
+        }
+
+        .restart-btn, .view-all-btn {
+            padding: 1.2rem 3rem;
+            background: var(--gradient-rainbow);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 0.8rem;
+            box-shadow: 0 8px 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .view-all-btn {
+            background: var(--gradient-teal);
+        }
+
+        .restart-btn:hover, .view-all-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(157, 78, 221, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        /* 人格类型页面样式 */
+        .personalities-container {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .personalities-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .personalities-title {
+            font-size: 2.5rem;
+            color: var(--color-purple);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .personalities-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: var(--gradient-rainbow);
+            border-radius: 2px;
+        }
+
+        .personalities-subtitle {
+            color: var(--color-gray);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .mbti-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .mbti-type-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .mbti-type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .type-header {
+            padding: 2rem 1.5rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .type-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .type-letter {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .type-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .type-nickname {
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .type-details {
+            padding: 2rem 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+
+        .type-description {
+            color: var(--color-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            font-size: 0.95rem;
+        }
+
+        .type-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .trait {
+            background-color: rgba(0, 0, 0, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--color-dark);
+            font-weight: 500;
+        }
+
+        .type-button {
+            padding: 1rem;
+            background: linear-gradient(135deg, #6c757d, #495057);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .type-button:hover {
+            background: linear-gradient(135deg, #495057, #343a40);
+            transform: translateY(-3px);
+        }
+
+        .type-button i {
+            margin-right: 0.5rem;
+        }
+
+        .back-to-top {
+            display: block;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-rainbow);
+            color: white;
+            border-radius: 50%;
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            text-align: center;
+            line-height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 100;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 关于页面样式 */
+        .about-container {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .about-section {
+            margin-bottom: 3rem;
+        }
+
+        .about-title {
+            font-size: 1.8rem;
+            color: var(--color-purple);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid rgba(157, 78, 221, 0.2);
+            position: relative;
+        }
+
+        .about-title::after {
+            content: "";
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-rainbow);
+        }
+
+        .about-text {
+            color: var(--color-gray);
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .mbti-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .mbti-type {
+            padding: 1.5rem;
+            border-radius: 12px;
+            color: white;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .mbti-type:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .mbti-type h4 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background: linear-gradient(135deg, #343a40, #495057);
+            color: var(--color-white);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0 1.2rem;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1 0 33%;
+                padding: 1rem 0.5rem;
+            }
+            
+            .color-item, .dimension {
+                min-width: calc(50% - 1.6rem);
+            }
+            
+            .result-type {
+                font-size: 3rem;
+            }
+            
+            .mbti-types, .mbti-types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .color-item, .dimension {
+                min-width: 100%;
+            }
+            
+            .mbti-types, .mbti-types-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .restart-btn, .view-all-btn, .start-test-btn, .view-personalities-btn {
+                width: 100%;
+                max-width: 300px;
+                margin: 0.5rem auto;
+            }
+            
+            .tab {
+                flex: 1 0 50%;
+            }
+            
+            .intro-section, .test-container, .result-container, .personalities-container, .about-container {
+                padding: 2rem;
+            }
+            
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .tab {
+                flex: 1 0 100%;
+            }
+            
+            .intro-title, .personalities-title {
+                font-size: 1.8rem;
+            }
+            
+            .result-type {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>40题MBTI性格测试</h1>
+                <p class="subtitle">最全面的MBTI性格评估，通过40个精心设计的问题，深入探索你的性格类型、优势与潜在发展领域</p>
+                <div class="badge">16种人格类型 | 4个核心维度 | 40个问题</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="home">
+                <i class="fas fa-home tab-icon"></i>首页
+            </div>
+            <div class="tab" data-tab="test">
+                <i class="fas fa-clipboard-list tab-icon"></i>开始测试
+            </div>
+            <div class="tab" data-tab="result">
+                <i class="fas fa-chart-pie tab-icon"></i>测试结果
+            </div>
+            <div class="tab" data-tab="personalities">
+                <i class="fas fa-users tab-icon"></i>人格类型
+            </div>
+            <div class="tab" data-tab="about">
+                <i class="fas fa-info-circle tab-icon"></i>关于MBTI
+            </div>
+        </div>
+
+        <main>
+            <!-- 首页 -->
+            <section id="home" class="tab-content active">
+                <div class="intro-section">
+                    <h2 class="intro-title">探索你的MBTI性格类型</h2>
+                    <p class="intro-text">迈尔斯-布里格斯类型指标（MBTI）是全球最受欢迎的人格分类法之一，将人的性格分为16种独特的类型。它基于卡尔·荣格的心理类型理论，由凯瑟琳·库克·布里格斯和伊莎贝尔·布里格斯·迈尔斯开发。</p>
+                    <p class="intro-text">我们的40题MBTI测试通过四个核心维度来评估人格类型，每个维度有两种相反的倾向，帮助您全面了解自己的性格特征：</p>
+                    
+                    <div class="mbti-colors">
+                        <div class="color-item color-blue">
+                            <i class="fas fa-user-friends"></i>
+                            <h3>外向(E) vs 内向(I)</h3>
+                            <p>你从哪里获得能量和动力</p>
+                        </div>
+                        <div class="color-item color-green">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>直觉(N) vs 实感(S)</h3>
+                            <p>你如何获取和处理信息</p>
+                        </div>
+                        <div class="color-item color-yellow">
+                            <i class="fas fa-brain"></i>
+                            <h3>思考(T) vs 情感(F)</h3>
+                            <p>你如何做出决策和判断</p>
+                        </div>
+                        <div class="color-item color-red">
+                            <i class="fas fa-tasks"></i>
+                            <h3>判断(J) vs 知觉(P)</h3>
+                            <p>你如何组织生活和应对外界</p>
+                        </div>
+                    </div>
+                    
+                    <p class="intro-text">通过回答40个精心设计的问题，您将获得详细的性格分析报告，了解自己在这些维度上的倾向，并确定您的MBTI性格类型。这有助于您更好地理解自己的行为模式、沟通风格、职业倾向和发展领域。</p>
+                    
+                    <button class="start-test-btn" id="startTest">
+                        <i class="fas fa-play-circle"></i> 开始40题测试
+                    </button>
+                    
+                    <button class="view-personalities-btn" id="viewPersonalities">
+                        <i class="fas fa-users"></i> 了解所有16种MBTI人格类型
+                    </button>
+                </div>
+            </section>
+
+            <!-- 测试页面 -->
+            <section id="test" class="tab-content">
+                <div class="test-container">
+                    <div class="progress-container">
+                        <div class="progress-text">
+                            <span>测试进度</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="questionContainer">
+                        <!-- 问题将通过JavaScript动态加载 -->
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="nav-btn prev-btn" id="prevBtn" disabled>
+                            <i class="fas fa-arrow-left"></i> 上一题
+                        </button>
+                        <button class="nav-btn next-btn" id="nextBtn">
+                            下一题 <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 结果页面 -->
+            <section id="result" class="tab-content">
+                <div class="result-container">
+                    <div class="result-header">
+                        <div class="result-type" id="resultType">INFJ</div>
+                        <h2 class="result-title" id="resultTitle">提倡者</h2>
+                        <p class="result-description" id="resultDescription">提倡者(INFJ)是安静而神秘的人，但也是非常鼓舞人心和不知疲倦的理想主义者。他们具有与生俱来的理想主义和道德感，但他们不是懒散的空想家，而是能脚踏实地完成目标，留下深远的积极影响的人。提倡者型人格只占人口的1%，但他们以理想主义和原则性而闻名，常被称为"建设者"或"顾问"。</p>
+                    </div>
+                    
+                    <div class="dimensions-container">
+                        <div class="dimension dimension-blue">
+                            <div class="dimension-title">外向(E) vs 内向(I)</div>
+                            <div class="dimension-result">内向(I)</div>
+                            <div class="dimension-bar">
+                                <div class="dimension-fill"></div>
+                            </div>
+                            <div class="dimension-description">你从独处和反思中获得能量</div>
+                        </div>
+                        
+                        <div class="dimension dimension-green">
+                            <div class="dimension-title">直觉(N) vs 实感(S)</div>
+                            <div class="dimension-result">直觉(N)</div>
+                            <div class="dimension-bar">
+                                <div class="dimension-fill"></div>
+                            </div>
+                            <div class="dimension-description">你关注整体模式和未来可能性</div>
+                        </div>
+                        
+                        <div class="dimension dimension-yellow">
+                            <div class="dimension-title">思考(T) vs 情感(F)</div>
+                            <div class="dimension-result">情感(F)</div>
+                            <div class="dimension-bar">
+                                <div class="dimension-fill"></div>
+                            </div>
+                            <div class="dimension-description">你做决定时优先考虑价值观和他人感受</div>
+                        </div>
+                        
+                        <div class="dimension dimension-red">
+                            <div class="dimension-title">判断(J) vs 知觉(P)</div>
+                            <div class="dimension-result">判断(J)</div>
+                            <div class="dimension-bar">
+                                <div class="dimension-fill"></div>
+                            </div>
+                            <div class="dimension-description">你喜欢有计划、有组织的生活方式</div>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="restart-btn" id="restartTest">
+                            <i class="fas fa-redo-alt"></i> 重新测试
+                        </button>
+                        <button class="view-all-btn" id="viewAllTypes">
+                            <i class="fas fa-users"></i> 查看所有MBTI类型
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 人格类型页面 -->
+            <section id="personalities" class="tab-content">
+                <div class="personalities-container">
+                    <div class="personalities-header">
+                        <h2 class="personalities-title">16种MBTI人格类型</h2>
+                        <p class="personalities-subtitle">MBTI将人格类型分为16种，每种类型都有其独特的特征、优势和发展领域。点击下方卡片查看详细信息，或完成测试了解自己的MBTI类型。</p>
+                    </div>
+                    
+                    <div class="mbti-types-grid" id="personalitiesGrid">
+                        <!-- 人格类型将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 关于页面 -->
+            <section id="about" class="tab-content">
+                <div class="about-container">
+                    <div class="about-section">
+                        <h3 class="about-title">什么是MBTI?</h3>
+                        <p class="about-text">迈尔斯-布里格斯类型指标（MBTI）是一种自我报告的人格评估工具，用于识别个人的性格类型、优势和偏好。该工具基于瑞士精神病学家卡尔·荣格的心理类型理论，由母女组合凯瑟琳·库克·布里格斯和伊莎贝尔·布里格斯·迈尔斯在20世纪40年代开发。</p>
+                        <p class="about-text">MBTI将人格类型分为16种，每种类型由四个字母表示，对应四个心理维度。这套工具被广泛应用于职业规划、团队建设、个人发展和教育领域，帮助人们更好地理解自己和他人。</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3 class="about-title">四个核心维度</h3>
+                        <p class="about-text"><strong>外向(E) - 内向(I)</strong>：这个维度描述了你从哪里获得能量。外向者从外部世界和与人交往中获得能量，喜欢多样性和行动；而内向者从内部世界和独处中获得能量，喜欢深度和集中。</p>
+                        <p class="about-text"><strong>直觉(N) - 实感(S)</strong>：这个维度描述了你如何获取信息。实感型关注通过五种感官获得的实际、具体信息，注重事实和细节；而直觉型关注模式、联系和未来可能性，注重想象和创新。</p>
+                        <p class="about-text"><strong>思考(T) - 情感(F)</strong>：这个维度描述了你如何做决定。思考型基于逻辑和客观分析做决定，注重公平和一致性；而情感型基于价值观和考虑他人感受做决定，注重和谐和同理心。</p>
+                        <p class="about-text"><strong>判断(J) - 知觉(P)</strong>：这个维度描述了你如何组织生活。判断型喜欢有计划、有条理、果断的生活方式，注重决断和秩序；而知觉型喜欢灵活、自发、开放的生活方式，注重适应和探索。</p>
+                    </div>
+                    
+                    <div class="about-section">
+                        <h3 class="about-title">MBTI的用途和价值</h3>
+                        <p class="about-text">MBTI可以帮助个人更好地了解自己，改善人际关系，选择适合的职业道路，提高团队协作效率。它不是一个测量能力的测试，而是一个识别偏好的工具，帮助我们理解为什么不同的人对同一情况会有不同的反应。</p>
+                        <p class="about-text">然而，需要注意的是，MBTI只是一个工具，不应被用来给人贴标签或限制个人发展。人格类型是动态的，人们在不同情境下可能表现出不同类型特征，并且人格会随着时间和经验而发展变化。</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">隐私政策</a>
+                    <a href="#" class="footer-link">使用条款</a>
+                    <a href="#" class="footer-link">联系我们</a>
+                    <a href="#" class="footer-link">常见问题</a>
+                    <a href="#" class="footer-link">测试准确性</a>
+                </div>
+                <p class="copyright">© 2023 40题MBTI性格测试 | 本测试基于心理学理论设计，结果仅供参考，不能替代专业心理评估</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面元素
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const startTestBtn = document.getElementById('startTest');
+        const restartTestBtn = document.getElementById('restartTest');
+        const viewAllTypesBtn = document.getElementById('viewAllTypes');
+        const viewPersonalitiesBtn = document.getElementById('viewPersonalities');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressPercent = document.getElementById('progressPercent');
+        const questionContainer = document.getElementById('questionContainer');
+        const personalitiesGrid = document.getElementById('personalitiesGrid');
+        const backToTop = document.getElementById('backToTop');
+
+        // 40个MBTI测试问题
+        const questions = [
+            {
+                question: "在社交聚会中，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "与许多人交流，包括陌生人", value: "E" },
+                    { text: "只与几个熟悉的人交流", value: "I" }
+                ]
+            },
+            {
+                question: "你更倾向于：",
+                dimension: "SN",
+                options: [
+                    { text: "关注现实和具体细节", value: "S" },
+                    { text: "关注未来可能性和整体模式", value: "N" }
+                ]
+            },
+            {
+                question: "做决定时，你更注重：",
+                dimension: "TF",
+                options: [
+                    { text: "逻辑和客观分析", value: "T" },
+                    { text: "价值观和他人感受", value: "F" }
+                ]
+            },
+            {
+                question: "你更喜欢的生活方式是：",
+                dimension: "JP",
+                options: [
+                    { text: "有计划、有组织", value: "J" },
+                    { text: "灵活、自发", value: "P" }
+                ]
+            },
+            {
+                question: "当你学习新事物时，你更喜欢：",
+                dimension: "SN",
+                options: [
+                    { text: "遵循明确的步骤和指导", value: "S" },
+                    { text: "探索概念和理论", value: "N" }
+                ]
+            },
+            {
+                question: "在团队中，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "积极参与讨论和活动", value: "E" },
+                    { text: "先观察，然后在必要时发言", value: "I" }
+                ]
+            },
+            {
+                question: "评价他人时，你更可能基于：",
+                dimension: "TF",
+                options: [
+                    { text: "他们的成就和能力", value: "T" },
+                    { text: "他们的价值观和动机", value: "F" }
+                ]
+            },
+            {
+                question: "你更倾向于：",
+                dimension: "JP",
+                options: [
+                    { text: "提前计划并坚持计划", value: "J" },
+                    { text: "保持选择的开放性", value: "P" }
+                ]
+            },
+            {
+                question: "你更感兴趣于：",
+                dimension: "SN",
+                options: [
+                    { text: "实际、具体的事实", value: "S" },
+                    { text: "抽象的概念和理论", value: "N" }
+                ]
+            },
+            {
+                question: "当你感到压力时，你通常会：",
+                dimension: "EI",
+                options: [
+                    { text: "与他人谈论问题", value: "E" },
+                    { text: "独处反思问题", value: "I" }
+                ]
+            },
+            {
+                question: "你更欣赏哪种类型的书籍或电影？",
+                dimension: "SN",
+                options: [
+                    { text: "基于真实事件、细节丰富的", value: "S" },
+                    { text: "充满想象力和象征意义的", value: "N" }
+                ]
+            },
+            {
+                question: "当你与朋友意见不同时，你更可能：",
+                dimension: "TF",
+                options: [
+                    { text: "坚持自己的观点，用逻辑说服对方", value: "T" },
+                    { text: "考虑朋友感受，寻求妥协", value: "F" }
+                ]
+            },
+            {
+                question: "在旅行前，你通常会：",
+                dimension: "JP",
+                options: [
+                    { text: "制定详细的行程安排", value: "J" },
+                    { text: "只做基本准备，随性探索", value: "P" }
+                ]
+            },
+            {
+                question: "在周末，你更喜欢：",
+                dimension: "EI",
+                options: [
+                    { text: "参加社交活动或聚会", value: "E" },
+                    { text: "在家休息或进行个人爱好", value: "I" }
+                ]
+            },
+            {
+                question: "你更相信：",
+                dimension: "SN",
+                options: [
+                    { text: "经验和实践验证过的", value: "S" },
+                    { text: "直觉和灵感", value: "N" }
+                ]
+            },
+            {
+                question: "在团队项目中，你更重视：",
+                dimension: "TF",
+                options: [
+                    { text: "项目的效率和质量", value: "T" },
+                    { text: "团队成员的和睦与协作", value: "F" }
+                ]
+            },
+            {
+                question: "你的工作区域通常是：",
+                dimension: "JP",
+                options: [
+                    { text: "整洁有序的", value: "J" },
+                    { text: "有些杂乱但你知道东西在哪", value: "P" }
+                ]
+            },
+            {
+                question: "在大型活动中，你更愿意：",
+                dimension: "EI",
+                options: [
+                    { text: "成为注意的中心", value: "E" },
+                    { text: "在边缘观察", value: "I" }
+                ]
+            },
+            {
+                question: "你更擅长：",
+                dimension: "SN",
+                options: [
+                    { text: "处理具体、实际的任务", value: "S" },
+                    { text: "构思新想法和可能性", value: "N" }
+                ]
+            },
+            {
+                question: "当有人向你倾诉问题时，你更可能：",
+                dimension: "TF",
+                options: [
+                    { text: "分析问题并提供解决方案", value: "T" },
+                    { text: "倾听并表示理解", value: "F" }
+                ]
+            },
+            {
+                question: "你更倾向于认为截止日期是：",
+                dimension: "JP",
+                options: [
+                    { text: "必须严格遵守的", value: "J" },
+                    { text: "可以灵活调整的指南", value: "P" }
+                ]
+            },
+            {
+                question: "结识新朋友时，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "主动介绍自己并开始对话", value: "E" },
+                    { text: "等待别人先开口", value: "I" }
+                ]
+            },
+            {
+                question: "你更关注：",
+                dimension: "SN",
+                options: [
+                    { text: "当下的现实", value: "S" },
+                    { text: "未来的可能性", value: "N" }
+                ]
+            },
+            {
+                question: "在做出重要决定时，你更依赖：",
+                dimension: "TF",
+                options: [
+                    { text: "客观数据和事实", value: "T" },
+                    { text: "个人价值观和他人福祉", value: "F" }
+                ]
+            },
+            {
+                question: "你的日常生活通常是：",
+                dimension: "JP",
+                options: [
+                    { text: "有规律和结构的", value: "J" },
+                    { text: "随性变化的", value: "P" }
+                ]
+            },
+            {
+                question: "在小组讨论中，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "首先发表意见", value: "E" },
+                    { text: "先听取他人观点", value: "I" }
+                ]
+            },
+            {
+                question: "你更喜欢的工作方式是：",
+                dimension: "SN",
+                options: [
+                    { text: "按部就班，遵循既定程序", value: "S" },
+                    { text: "尝试新方法，创新突破", value: "N" }
+                ]
+            },
+            {
+                question: "当他人犯错时，你更可能：",
+                dimension: "TF",
+                options: [
+                    { text: "指出错误并帮助改正", value: "T" },
+                    { text: "理解原因并给予鼓励", value: "F" }
+                ]
+            },
+            {
+                question: "对于计划外的变化，你的反应通常是：",
+                dimension: "JP",
+                options: [
+                    { text: "感到不安，希望恢复原计划", value: "J" },
+                    { text: "感到兴奋，乐于适应变化", value: "P" }
+                ]
+            },
+            {
+                question: "你更喜欢哪种学习方式？",
+                dimension: "SN",
+                options: [
+                    { text: "通过实践和动手操作", value: "S" },
+                    { text: "通过理论和概念理解", value: "N" }
+                ]
+            },
+            {
+                question: "当你不同意某个规则时，你更可能：",
+                dimension: "TF",
+                options: [
+                    { text: "分析规则的合理性和必要性", value: "T" },
+                    { text: "考虑规则对人的影响", value: "F" }
+                ]
+            },
+            {
+                question: "你的购物习惯更接近：",
+                dimension: "JP",
+                options: [
+                    { text: "列清单并按计划购买", value: "J" },
+                    { text: "看到喜欢或需要的东西就买", value: "P" }
+                ]
+            },
+            {
+                question: "在会议上，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "积极参与讨论", value: "E" },
+                    { text: "仔细思考后发言", value: "I" }
+                ]
+            },
+            {
+                question: "你更相信哪种类型的知识？",
+                dimension: "SN",
+                options: [
+                    { text: "经过验证的实际经验", value: "S" },
+                    { text: "有洞察力的理论", value: "N" }
+                ]
+            },
+            {
+                question: "当朋友做出不明智的决定时，你更可能：",
+                dimension: "TF",
+                options: [
+                    { text: "理性分析可能的结果", value: "T" },
+                    { text: "表达关心和支持", value: "F" }
+                ]
+            },
+            {
+                question: "对于空闲时间，你更倾向于：",
+                dimension: "JP",
+                options: [
+                    { text: "提前安排活动", value: "J" },
+                    { text: "临时决定做什么", value: "P" }
+                ]
+            },
+            {
+                question: "在解决问题的过程中，你更注重：",
+                dimension: "SN",
+                options: [
+                    { text: "实际可行的步骤", value: "S" },
+                    { text: "创新独特的方案", value: "N" }
+                ]
+            },
+            {
+                question: "当你批评他人时，你更关注：",
+                dimension: "TF",
+                options: [
+                    { text: "工作或行为的质量", value: "T" },
+                    { text: "对方的感受和自尊", value: "F" }
+                ]
+            },
+            {
+                question: "你更喜欢的工作环境是：",
+                dimension: "JP",
+                options: [
+                    { text: "有序、可预测的", value: "J" },
+                    { text: "灵活、有变化性的", value: "P" }
+                ]
+            },
+            {
+                question: "你认为自己更擅长：",
+                dimension: "EI",
+                options: [
+                    { text: "表达和沟通", value: "E" },
+                    { text: "思考和反思", value: "I" }
+                ]
+            }
+        ];
+
+        // 所有16种MBTI人格类型数据
+        const mbtiTypes = {
+            "ISTJ": {
+                title: "物流师",
+                nickname: "检查员",
+                description: "ISTJ型人格认真负责，务实可靠，重视传统和秩序。他们以实际、有条理的方式处理问题，是可靠和尽职的典范。ISTJ占人口的11-14%，常见于管理、会计和法律领域。",
+                traits: ["务实", "可靠", "有条理", "传统", "负责", "细致"],
+                color: "#4A6FA5"
+            },
+            "ISFJ": {
+                title: "守卫者",
+                nickname: "保护者",
+                description: "ISFJ型人格温暖、有同情心且尽责。他们保护他人，注重和谐，常常默默地为他人服务，是团队中不可或缺的支持者。ISFJ是最常见的类型之一，占人口的9-14%。",
+                traits: ["温暖", "尽责", "体贴", "保护", "和谐", "忠诚"],
+                color: "#6BA368"
+            },
+            "INFJ": {
+                title: "提倡者",
+                nickname: "咨询师",
+                description: "INFJ型人格是安静而神秘的人，但也是非常鼓舞人心和不知疲倦的理想主义者。他们富有创意、充满激情，追求有意义的生活。INFJ是最稀少的类型，仅占人口的1-2%。",
+                traits: ["理想主义", "有原则", "有洞察力", "富有创意", "热情", "深沉"],
+                color: "#9D4EDD"
+            },
+            "INTJ": {
+                title: "建筑师",
+                nickname: "战略家",
+                description: "INTJ型人格是富有想象力和战略性的思想家，一切皆在他们的计划之中。他们独立、果断，善于将想法转化为复杂的计划。INTJ占人口的2-4%，常见于科学和领导岗位。",
+                traits: ["战略", "独立", "果断", "创新", "逻辑", "远见"],
+                color: "#2A9D8F"
+            },
+            "ISTP": {
+                title: "鉴赏家",
+                nickname: "巧匠",
+                description: "ISTP型人格大胆实际，擅长使用工具和解决实际问题。他们冷静、灵活，喜欢通过动手实践来理解世界。ISTP占人口的4-6%，常见于技术和技术领域。",
+                traits: ["大胆", "实际", "灵活", "冷静", "动手能力", "解决问题"],
+                color: "#E76F51"
+            },
+            "ISFP": {
+                title: "探险家",
+                nickname: "艺术家",
+                description: "ISFP型人格是真正的艺术家，他们灵活、迷人，对美有独特的感知。他们活在当下，享受生活带来的简单乐趣。ISFP占人口的5-9%，常见于艺术和设计领域。",
+                traits: ["艺术", "灵活", "迷人", "敏感", "随和", "审美"],
+                color: "#E9C46A"
+            },
+            "INFP": {
+                title: "调停者",
+                nickname: "理想主义者",
+                description: "INFP型人格是诗意、善良的利他主义者，总是渴望帮助他人。他们富有创意、理想主义，追求真实和深度的联系。INFP占人口的4-5%，常见于写作和咨询领域。",
+                traits: ["理想主义", "创意", "利他", "敏感", "真实", "同理心"],
+                color: "#E63946"
+            },
+            "INTP": {
+                title: "逻辑学家",
+                nickname: "思想家",
+                description: "INTP型人格是创新发明家，对知识有着止不住的渴望。他们逻辑性强，好奇，喜欢理论和抽象思考。INTP占人口的3-5%，常见于研究和学术领域。",
+                traits: ["逻辑", "创新", "好奇", "抽象", "分析", "独立"],
+                color: "#4A6FA5"
+            },
+            "ESTP": {
+                title: "企业家",
+                nickname: "说服者",
+                description: "ESTP型人格聪明、精力充沛，非常善于感知周围的事物。他们活在当下，行动导向，享受冒险和刺激。ESTP占人口的4-6%，常见于销售和创业领域。",
+                traits: ["精力充沛", "行动导向", "感知力强", "冒险", "务实", "适应力强"],
+                color: "#6BA368"
+            },
+            "ESFP": {
+                title: "表演者",
+                nickname: "娱乐者",
+                description: "ESFP型人格是自发的、精力充沛的娱乐者，生活在他们周围永远不会无聊。他们外向、友好，享受成为关注的焦点。ESFP占人口的7-10%，常见于表演和服务领域。",
+                traits: ["自发", "精力充沛", "外向", "友好", "娱乐", "乐观"],
+                color: "#9D4EDD"
+            },
+            "ENFP": {
+                title: "竞选者",
+                nickname: "激励者",
+                description: "ENFP型人格是热情、有创造力的社交达人，生活总是充满可能。他们充满激情，善于交际，能够激励他人。ENFP占人口的6-8%，常见于创意和咨询领域。",
+                traits: ["热情", "创意", "社交", "激励", "乐观", "探索"],
+                color: "#E9C46A"
+            },
+            "ENTP": {
+                title: "辩论家",
+                nickname: "发明家",
+                description: "ENTP型人格聪明好奇，是永不满足的知识追求者。他们机智、善于辩论，喜欢挑战现状和探索新想法。ENTP占人口的2-5%，常见于创业和创新领域。",
+                traits: ["聪明", "好奇", "机智", "辩论", "创新", "挑战"],
+                color: "#E76F51"
+            },
+            "ESTJ": {
+                title: "总经理",
+                nickname: "监督者",
+                description: "ESTJ型人格是出色的管理者，在管理事物或人员方面无与伦比。他们务实、果断，重视效率和结果。ESTJ是最常见的类型之一，占人口的8-12%。",
+                traits: ["务实", "果断", "管理", "效率", "传统", "组织"],
+                color: "#2A9D8F"
+            },
+            "ESFJ": {
+                title: "执政官",
+                nickname: "供给者",
+                description: "ESFJ型人格是极有同情心、受欢迎的社交达人，总是渴望帮助他人。他们关心他人，注重和谐，是优秀的组织者。ESFJ占人口的9-13%，常见于教育和医疗领域。",
+                traits: ["同情心", "受欢迎", "社交", "组织", "和谐", "关怀"],
+                color: "#4A6FA5"
+            },
+            "ENFJ": {
+                title: "主人公",
+                nickname: "教师",
+                description: "ENFJ型人格是富有魅力、鼓舞人心的领导者，能够迷住听众。他们善于沟通，有远见，能够激励他人追求共同目标。ENFJ占人口的2-5%，常见于领导和教育领域。",
+                traits: ["魅力", "鼓舞", "领导", "沟通", "远见", "理想主义"],
+                color: "#E63946"
+            },
+            "ENTJ": {
+                title: "指挥官",
+                nickname: "领导者",
+                description: "ENTJ型人格是大胆、富有想象力和强大意志的领导者，总能找到或创造解决方案。他们果断、战略性强，善于组织和领导。ENTJ占人口的2-5%，常见于高层管理和创业领域。",
+                traits: ["大胆", "想象力", "领导", "战略", "果断", "效率"],
+                color: "#6BA368"
+            }
+        };
+
+        // 测试状态
+        let currentQuestion = 0;
+        let answers = new Array(questions.length).fill(null);
+        let testCompleted = false;
+
+        // 标签切换功能
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // 更新活动标签
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 显示对应内容
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    if (content.id === tabId) {
+                        content.classList.add('active');
+                    }
+                });
+                
+                // 如果切换到结果页面且测试已完成，显示结果
+                if (tabId === 'result' && testCompleted) {
+                    showResults();
+                }
+                
+                // 如果切换到人格类型页面，加载人格类型
+                if (tabId === 'personalities') {
+                    loadPersonalities();
+                }
+                
+                // 滚动到顶部
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // 开始测试按钮
+        startTestBtn.addEventListener('click', () => {
+            // 切换到测试标签
+            document.querySelector('[data-tab="test"]').click();
+            // 重置测试状态
+            resetTest();
+            // 显示第一个问题
+            showQuestion(currentQuestion);
+        });
+
+        // 查看所有MBTI类型按钮
+        viewAllTypesBtn.addEventListener('click', () => {
+            // 切换到人格类型标签
+            document.querySelector('[data-tab="personalities"]').click();
+            loadPersonalities();
+        });
+
+        // 查看所有MBTI人格类型按钮
+        viewPersonalitiesBtn.addEventListener('click', () => {
+            // 切换到人格类型标签
+            document.querySelector('[data-tab="personalities"]').click();
+            loadPersonalities();
+        });
+
+        // 重新测试按钮
+        restartTestBtn.addEventListener('click', () => {
+            // 重置测试状态
+            resetTest();
+            // 切换到测试标签
+            document.querySelector('[data-tab="test"]').click();
+            // 显示第一个问题
+            showQuestion(currentQuestion);
+        });
+
+        // 上一题按钮
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        });
+
+        // 下一题按钮
+        nextBtn.addEventListener('click', () => {
+            if (answers[currentQuestion] !== null) {
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                } else {
+                    // 完成测试
+                    completeTest();
+                }
+            } else {
+                alert("请选择一个答案再继续！");
+            }
+        });
+
+        // 重置测试
+        function resetTest() {
+            currentQuestion = 0;
+            answers = new Array(questions.length).fill(null);
+            testCompleted = false;
+            updateProgress();
+        }
+
+        // 显示问题
+        function showQuestion(index) {
+            const question = questions[index];
+            
+            // 更新问题容器
+            questionContainer.innerHTML = `
+                <div class="question-number">问题 ${index + 1} / ${questions.length}</div>
+                <div class="question-text">${question.question}</div>
+                <div class="options-container">
+                    ${question.options.map((option, optionIndex) => `
+                        <div class="option ${answers[index] === option.value ? 'selected' : ''}" data-value="${option.value}">
+                            <div class="option-circle">${optionIndex === 0 ? 'A' : 'B'}</div>
+                            <div class="option-text">${option.text}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // 添加选项点击事件
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', () => {
+                    // 移除其他选项的选择状态
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 选中当前选项
+                    option.classList.add('selected');
+                    
+                    // 保存答案
+                    answers[index] = option.getAttribute('data-value');
+                    
+                    // 启用下一题按钮
+                    nextBtn.disabled = false;
+                    
+                    // 自动进入下一题（如果用户希望）
+                    setTimeout(() => {
+                        if (index < questions.length - 1 && document.querySelector('[data-tab="test"]').classList.contains('active')) {
+                            // 可以添加自动跳转功能，但暂时注释掉
+                            // currentQuestion++;
+                            // showQuestion(currentQuestion);
+                        }
+                    }, 300);
+                });
+            });
+            
+            // 更新按钮状态
+            prevBtn.disabled = index === 0;
+            
+            // 修复：使用innerHTML确保图标正确显示
+            if (index === questions.length - 1) {
+                nextBtn.innerHTML = "查看结果 <i class='fas fa-arrow-right'></i>";
+            } else {
+                nextBtn.innerHTML = "下一题 <i class='fas fa-arrow-right'></i>";
+            }
+            
+            nextBtn.disabled = answers[index] === null;
+            
+            // 更新进度
+            updateProgress();
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const answeredCount = answers.filter(answer => answer !== null).length;
+            const progress = (answeredCount / questions.length) * 100;
+            
+            progressFill.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+        }
+
+        // 完成测试
+        function completeTest() {
+            testCompleted = true;
+            
+            // 计算MBTI类型
+            const mbtiResult = calculateMBTI();
+            
+            // 更新结果页面
+            updateResultPage(mbtiResult);
+            
+            // 切换到结果标签
+            document.querySelector('[data-tab="result"]').click();
+            
+            // 显示祝贺信息
+            setTimeout(() => {
+                alert(`恭喜！您已完成40题MBTI测试。\n您的MBTI类型是：${mbtiResult}\n点击"查看所有MBTI类型"了解更多人格类型信息。`);
+            }, 500);
+        }
+
+        // 计算MBTI类型
+        function calculateMBTI() {
+            let scores = {
+                "E": 0, "I": 0,
+                "S": 0, "N": 0,
+                "T": 0, "F": 0,
+                "J": 0, "P": 0
+            };
+            
+            // 统计每个维度的得分
+            answers.forEach((answer, index) => {
+                if (answer !== null) {
+                    const dimension = questions[index].dimension;
+                    if (dimension === "EI") {
+                        scores[answer]++;
+                    } else if (dimension === "SN") {
+                        scores[answer]++;
+                    } else if (dimension === "TF") {
+                        scores[answer]++;
+                    } else if (dimension === "JP") {
+                        scores[answer]++;
+                    }
+                }
+            });
+            
+            // 确定每个维度的倾向
+            const ei = scores["E"] > scores["I"] ? "E" : "I";
+            const sn = scores["S"] > scores["N"] ? "S" : "N";
+            const tf = scores["T"] > scores["F"] ? "T" : "F";
+            const jp = scores["J"] > scores["P"] ? "J" : "P";
+            
+            // 返回MBTI类型
+            return ei + sn + tf + jp;
+        }
+
+        // 更新结果页面
+        function updateResultPage(mbtiType) {
+            const typeData = mbtiTypes[mbtiType];
+            
+            if (typeData) {
+                document.getElementById('resultType').textContent = mbtiType;
+                document.getElementById('resultTitle').textContent = typeData.title;
+                document.getElementById('resultDescription').textContent = typeData.description;
+                
+                // 更新维度显示
+                const dimensions = document.querySelectorAll('.dimension');
+                const dimensionLetters = mbtiType.split('');
+                
+                dimensions.forEach((dimension, index) => {
+                    const dimensionResult = dimension.querySelector('.dimension-result');
+                    if (dimensionResult) {
+                        dimensionResult.textContent = dimensionLetters[index];
+                    }
+                });
+            }
+        }
+
+        // 加载所有MBTI人格类型
+        function loadPersonalities() {
+            if (personalitiesGrid.children.length > 0) return;
+            
+            // 按字母顺序排序
+            const sortedTypes = Object.keys(mbtiTypes).sort();
+            
+            sortedTypes.forEach(type => {
+                const typeData = mbtiTypes[type];
+                
+                const typeCard = document.createElement('div');
+                typeCard.className = 'mbti-type-card';
+                typeCard.innerHTML = `
+                    <div class="type-header" style="background: linear-gradient(135deg, ${typeData.color}, ${adjustColor(typeData.color, 30)})">
+                        <div class="type-letter">${type}</div>
+                        <div class="type-name">${typeData.title}</div>
+                        <div class="type-nickname">${typeData.nickname}</div>
+                    </div>
+                    <div class="type-details">
+                        <p class="type-description">${typeData.description}</p>
+                        <div class="type-traits">
+                            ${typeData.traits.map(trait => `<span class="trait">${trait}</span>`).join('')}
+                        </div>
+                        <button class="type-button" data-type="${type}">
+                            <i class="fas fa-info-circle"></i> 查看详情
+                        </button>
+                    </div>
+                `;
+                
+                // 添加点击事件到查看详情按钮
+                const detailButton = typeCard.querySelector('.type-button');
+                detailButton.addEventListener('click', () => {
+                    updateResultPage(type);
+                    document.querySelector('[data-tab="result"]').click();
+                });
+                
+                personalitiesGrid.appendChild(typeCard);
+            });
+        }
+
+        // 调整颜色亮度
+        function adjustColor(color, percent) {
+            // 简化版的颜色调整函数
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            
+            return "#" + (
+                0x1000000 +
+                (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+                (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+                (B < 255 ? (B < 1 ? 0 : B) : 255)
+            ).toString(16).slice(1);
+        }
+
+        // 显示结果
+        function showResults() {
+            // 如果测试未完成，计算测试结果
+            if (!testCompleted && answers.filter(a => a !== null).length === questions.length) {
+                testCompleted = true;
+            }
+            
+            if (testCompleted) {
+                const mbtiResult = calculateMBTI();
+                updateResultPage(mbtiResult);
+            }
+        }
+
+        // 返回顶部按钮功能
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 初始化页面
+        function init() {
+            // 默认显示第一个问题
+            showQuestion(currentQuestion);
+            
+            // 加载人格类型
+            loadPersonalities();
+            
+            // 添加键盘导航
+            document.addEventListener('keydown', (e) => {
+                if (document.querySelector('[data-tab="test"]').classList.contains('active')) {
+                    if (e.key === 'ArrowLeft' && currentQuestion > 0) {
+                        currentQuestion--;
+                        showQuestion(currentQuestion);
+                    } else if (e.key === 'ArrowRight' && currentQuestion < questions.length - 1) {
+                        if (answers[currentQuestion] !== null) {
+                            currentQuestion++;
+                            showQuestion(currentQuestion);
+                        }
+                    } else if (e.key === '1' || e.key === 'a') {
+                        // 选择第一个选项
+                        const options = document.querySelectorAll('.option');
+                        if (options.length > 0) {
+                            options[0].click();
+                        }
+                    } else if (e.key === '2' || e.key === 'b') {
+                        // 选择第二个选项
+                        const options = document.querySelectorAll('.option');
+                        if (options.length > 1) {
+                            options[1].click();
+                        }
+                    }
+                }
+            });
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
